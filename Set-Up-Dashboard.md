@@ -23,19 +23,34 @@ git clone https://github.com/MarkdaleMGMT/frontend-integration.git
 git checkout feature-server
 ```
 
-5. Run script to configure NGINX.
+5. Change folder into the dashboard repo and install dependancies.
+```
+cd /var/www/frontend-integration
+npm install
 ```
 
+5. Run configuration scripts for nginx and databse.
+```
+npm run prep
 ```
 
 Output:
+```
+root@your-server-instance:/var/www/frontend-integration# npm run prep
 
-![image](https://user-images.githubusercontent.com/41525363/59767030-7563a300-926f-11e9-8ee3-c1b9005402fb.png)
+> login@0.1.0 prep /var/www/frontend-integration
+> chmod u+x preproc.sh && chmod u+x nginx_react_config.sh && ./nginx_react_config.sh && chmod u+x mysql_config.sh && ./mysql_config.sh
+
+Enter ip address: 
+Enter server ip address: 
+Enter password for mysql user 'app': 
+```
 
 6. Check if your updates have the correct syntax.
 ```
 sudo nginx -t
 ```
+
 Output:
 ```
 root@your-server-instance:~# sudo nginx -t
@@ -56,25 +71,7 @@ root@your-server-instance:~# sudo systemctl restart nginx
 root@your-server-instance:~# 
 ```
 
-### Installing the dashboard
-
-1. Change folder into the dashboard repo and install dependancies.
-```
-cd /var/www/frontend-integration
-npm install
-```
-
-2. Connect the dashboard server to the database.
-```
-sudo nano mysql.js
-```
-Then in the text editor replace the host field with your **server ip**, replace the user field with the mySQL username you created (normally **app**), replace the password field with your mySQL password, and replace the database field with the database name (normally **live**). 
-> Note: For _all fields_ mentioned above **besides** the host field, ensure there are quotations marks around the value you input. i.e the username looks like username: 'app'
-
-Then press **control + x** to save and leave the text editor.
-
-
-3. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
+8. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
 
 ```
 nano react_server.js
@@ -86,13 +83,13 @@ Look for:
 const port = 3001 // port
 ```
 
-4. Start the node server using pm2.
+9. Start the node server using pm2.
 
 ```text
 pm2 start react_server.js
 ```
 
-5. View the logs for the front-end server.
+10. View the logs for the front-end server.
 
 ```text
 pm2 log react_server.js
