@@ -1,5 +1,16 @@
 # Introduction
-The backend core server has to be set up before the frontend server can connect to it. [See the backend guide.](https://github.com/MarkdaleMGMT/transaction-methods/wiki)
+
+The dashboard is a React app which can be accessed through server_ip_address/dashboard. Node.js acts as a web server to serve the React app. The entry point to the dashboard is through the node.js file "react_server.js". This file serves 3 routes from .\src\app\index.js which contains:
+
+1. "/" - serves the React app's index.html file from the build folder and uses client side routing
+2. "/frontend: - contains the APIs used in the React app and uses server side routing
+3. "*" - catches all other requests if it does not match /frontend APIs and redirects back to the React app
+
+Contents of the React app are optimized for production using **npm run build** by creating a **build** directory with all resources inside ./build/static directory. These files are served inside index.html as described by **1.** Therefore, if the user tries to access a path by directly entering the URL without first loading the static resources from **index.html** they will receive a "404" type response as the path does not yet exist. **3.** solves this problem by redirecting the request to serve index.html which enables client side routing again. 
+
+Currently, client requests from the browser are first handled through NGINX and redirected according to the URI provided. The dashboard must be accessed [See NGINX configuration for more details.]
+
+The back-end core server has to be set up before the front-end server can connect to it. [See the backend guide.](https://github.com/MarkdaleMGMT/transaction-methods/wiki)
 
 # Project Architecture
 ![image](https://user-images.githubusercontent.com/8964380/52172435-f7c64d00-273c-11e9-8337-a92495ad6b07.png)
