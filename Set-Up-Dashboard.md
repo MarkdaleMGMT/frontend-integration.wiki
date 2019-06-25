@@ -18,7 +18,7 @@ root@your-server-instance:/var/www#
 git clone https://github.com/MarkdaleMGMT/frontend-integration.git
 ```
 
-4. Check out the stable branch
+4. Checkout the stable branch
 ```
 git checkout feature-server
 ```
@@ -29,7 +29,7 @@ cd /var/www/frontend-integration
 npm install
 ```
 
-5. Run configuration scripts for nginx and databse.
+5. Run configuration scripts for nginx and database.
 ```
 npm run prep
 ```
