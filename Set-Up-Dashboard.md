@@ -2,7 +2,22 @@
 
 1. Connect via ssh into the remote instance by using your server credentials.
 
-2. Change folder.
+2. Upgrade memory in Ubuntu. Enter the commands one at a time:
+```
+sudo fallocate -l 1G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+sudo swapon --show
+sudo cp /etc/fstab /etc/fstab.bak
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+sudo sysctl vm.swappiness=10
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
+sudo sysctl vm.vfs_cache_pressure=50
+echo 'vm.vfs_cache_pressure=50' | sudo tee -a /etc/sysctl.conf
+```
+
+3. Change folder.
 ```
 cd /var/www
 ```
@@ -13,23 +28,24 @@ root@your-server-instance:~# cd /var/www
 root@your-server-instance:/var/www# 
 ```
 
-3. Clone the repo.
+4. Clone the repo.
 ```
 git clone https://github.com/MarkdaleMGMT/frontend-integration.git
 ```
 
-4. Checkout the stable branch
+5. Checkout the stable branch
 ```
-git checkout feature-server
+git checkout feature-dashboard
 ```
 
-5. Change folder into the dashboard repo and install dependancies.
+
+6. Change folder into the dashboard repo and install dependancies.
 ```
 cd /var/www/frontend-integration
 npm install
 ```
 
-5. Run configuration scripts for nginx and database.
+7. Run configuration scripts for nginx and database.
 ```
 npm run prep
 ```
@@ -46,7 +62,7 @@ Enter server ip address:
 Enter password for mysql user 'app': 
 ```
 
-6. Check if your updates have the correct syntax.
+8. Check if your updates have the correct syntax.
 ```
 sudo nginx -t
 ```
@@ -60,7 +76,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 root@your-server-instance:~# 
 ```
 
-7. Restart NGINX.
+9. Restart NGINX.
 ```
 sudo systemctl restart nginx
 ```
@@ -70,8 +86,7 @@ Output:
 root@your-server-instance:~# sudo systemctl restart nginx
 root@your-server-instance:~# 
 ```
-
-8. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
+10. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
 
 ```
 nano react_server.js
@@ -83,13 +98,13 @@ Look for:
 const port = 3001 // port
 ```
 
-9. Start the node server using pm2.
+11. Start the node server using pm2.
 
 ```text
 pm2 start react_server.js
 ```
 
-10. View the logs for the front-end server.
+12. View the logs for the front-end server.
 
 ```text
 pm2 log react_server.js
