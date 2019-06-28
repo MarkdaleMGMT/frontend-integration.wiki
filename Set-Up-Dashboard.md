@@ -48,9 +48,8 @@ Switched to branch 'feature-dashboard'
 Your branch is up to date with 'origin/feature-dashboard'.
 ```
 
-6. Install dependancies.
+6. Install dependencies.
 ```
-cd /var/www/frontend-integration
 npm install
 ```
 
