@@ -35,9 +35,8 @@ These two servers will communicate with a single MySQL database
 
 This section contains the step-by-step guide to add the frontend server and dashboard to your previously installed Linux distribution.
 
-1. [Set Up Dashboard](https://github.com/MarkdaleMGMT/frontend-integration/wiki/Set-Up-Dashboard)
-2. **(only for live server)** [Setting Up a Mail Server](https://github.com/MarkdaleMGMT/transaction-methods/wiki/Setting-up-a-Mail-Server)
-
+1. **(only for live server)** [Setting Up a Mail Server](https://github.com/MarkdaleMGMT/transaction-methods/wiki/Setting-up-a-Mail-Server)
+2. [Set Up Dashboard](https://github.com/MarkdaleMGMT/frontend-integration/wiki/Set-Up-Dashboard)
 
 
 # Technical Documentation
