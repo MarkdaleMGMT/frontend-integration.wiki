@@ -33,13 +33,22 @@ root@your-server-instance:/var/www#
 git clone https://github.com/MarkdaleMGMT/frontend-integration.git
 ```
 
-5. Checkout the stable branch
+5. Change directory to the repo and checkout the stable branch:
 ```
+cd frontend-integration
 git checkout feature-dashboard
 ```
 
+Output:
+```
+root@your-server-instance:/var/www# cd frontend-integration
+root@your-server-instance:/var/www/frontend-integration#
+root@your-server-instance:/var/www/frontend-integration# git checkout feature-dashboard
+Switched to branch 'feature-dashboard'
+Your branch is up to date with 'origin/feature-dashboard'.
+```
 
-6. Change folder into the dashboard repo and install dependancies.
+6. Install dependancies.
 ```
 cd /var/www/frontend-integration
 npm install
