@@ -48,8 +48,9 @@ Switched to branch 'feature-dashboard'
 Your branch is up to date with 'origin/feature-dashboard'.
 ```
 
-6. Install dependencies.
+6. Update npm to the latest version and Install dependencies.
 ```
+sudo npm install npm@latest --save
 npm install
 ```
 
@@ -70,7 +71,12 @@ Enter server ip address:
 Enter password for mysql user 'app': 
 ```
 
-8. Check if your updates have the correct syntax.
+8. Optimize production build:
+```
+npm run build
+```
+
+9. Check if your updates have the correct syntax.
 ```
 sudo nginx -t
 ```
@@ -84,7 +90,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 root@your-server-instance:~# 
 ```
 
-9. Restart NGINX.
+10. Restart NGINX.
 ```
 sudo systemctl restart nginx
 ```
@@ -94,7 +100,7 @@ Output:
 root@your-server-instance:~# sudo systemctl restart nginx
 root@your-server-instance:~# 
 ```
-10. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
+11. Ensure that the server is configured to run on port 3001, this can be verified by looking at the port variable in react_server.js file
 
 ```
 nano react_server.js
@@ -106,13 +112,13 @@ Look for:
 const port = 3001 // port
 ```
 
-11. Start the node server using pm2.
+12. Start the node server using pm2.
 
 ```text
 pm2 start react_server.js
 ```
 
-12. View the logs for the front-end server.
+13. View the logs for the front-end server.
 
 ```text
 pm2 log react_server.js
