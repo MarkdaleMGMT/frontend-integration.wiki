@@ -66,6 +66,9 @@ sudo npm install npm@latest --save
 
 Sample Output:
 ```
+...
+...
+...
 + npm@6.9.2
 added 1918 packages from 1524 contributors and audited 901495 packages in 69.634s
 found 12 high severity vulnerabilities
