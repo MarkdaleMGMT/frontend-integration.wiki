@@ -61,7 +61,7 @@ root@your-server:/var/www/frontend-integration#
 
 7. Update npm to the latest version. This will take awhile.
 ```
-sudo npm install npm@latest --save
+npm install npm@latest -g
 ```
 
 Sample Output:
